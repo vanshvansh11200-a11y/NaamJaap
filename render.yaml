@@ -1,0 +1,38 @@
+# Render Blueprint for the NaamJaap master backend + admin dashboard.
+#
+# Deploy from the repository root:
+#   Render Dashboard -> New -> Blueprint -> pick this repository
+#
+# Secrets are marked `sync: false`, so Render asks for them once in the
+# dashboard instead of storing them in Git. `ADMIN_PASSWORD` must be 12+
+# characters; the server refuses to boot in production otherwise.
+
+services:
+  - type: web
+    name: naamjaap-backend
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: RENDER
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: DATA_DIR
+        value: ./data
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: MASTER_ENCRYPTION_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

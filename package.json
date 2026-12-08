@@ -1,0 +1,14 @@
+{
+  "name": "naamjaap-master-backend",
+  "version": "2.0.0",
+  "description": "NaamJaap Secure Backend & Central Admin Dashboard (Master Control System)",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

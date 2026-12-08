@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaamJaap • Central Admin Dashboard</title>
+  <link rel="stylesheet" href="/admin/styles.css" />
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <span class="brand-pill">NaamJaap Master Control</span>
+      <h2 style="margin-top:12px;">Admin Sign In</h2>
+      <p class="sub">Centralized AI, Daily Story, Remote Config & Security Console</p>
+      <div class="field">
+        <label>Username</label>
+        <input id="loginUser" value="admin" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="loginPass" type="password" placeholder="Enter admin password" autocomplete="current-password" />
+      </div>
+      <p id="loginErr" class="sub" style="color:#fca5a5; margin-top:4px;"></p>
+      <button id="btnLogin" class="btn btn-primary w-full">Sign In to Master Console</button>
+    </div>
+  </section>
+
+  <section id="appLayout" class="layout hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-pill">Master Control</span>
+        <h3 style="margin-top:8px;">NaamJaap Admin</h3>
+        <div id="adminWhoami" class="kpi-sub"></div>
+      </div>
+
+      <button class="nav-btn active" data-tab="overview">Overview & Health</button>
+      <button class="nav-btn" data-tab="ai">AI Management</button>
+      <button class="nav-btn" data-tab="stories">Story Management</button>
+      <button class="nav-btn" data-tab="remote">App Remote Control</button>
+      <button class="nav-btn" data-tab="notifications">Notifications</button>
+      <button class="nav-btn" data-tab="security">Security & Audit</button>
+
+      <div class="sidebar-footer">
+        <div class="kpi-sub" id="syncVerBadge" style="margin-bottom:10px;">Sync Version: —</div>
+        <button id="btnLogout" class="btn btn-secondary w-full btn-sm">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard Overview</h1>
+          <div id="pageSub" class="kpi-sub">Real-time control synchronized with mobile clients</div>
+        </div>
+        <div class="row">
+          <button id="btnRefreshTab" class="btn btn-secondary btn-sm">Refresh</button>
+          <button id="btnQuickExportJson" class="btn btn-secondary btn-sm">Export Stories JSON</button>
+          <button id="btnQuickUploadJson" class="btn btn-primary btn-sm">Upload Story JSON</button>
+        </div>
+      </div>
+
+      <!-- TAB: OVERVIEW -->
+      <div id="tab-overview" class="tab-view"></div>
+      <!-- TAB: AI -->
+      <div id="tab-ai" class="tab-view hidden"></div>
+      <!-- TAB: STORIES -->
+      <div id="tab-stories" class="tab-view hidden"></div>
+      <!-- TAB: REMOTE APP CONTROL -->
+      <div id="tab-remote" class="tab-view hidden"></div>
+      <!-- TAB: NOTIFICATIONS -->
+      <div id="tab-notifications" class="tab-view hidden"></div>
+      <!-- TAB: SECURITY -->
+      <div id="tab-security" class="tab-view hidden"></div>
+    </main>
+  </section>
+
+  <div id="modalRoot" class="modal-backdrop hidden">
+    <div id="modalContent" class="modal"></div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/admin/app.js"></script>
+</body>
+</html>
